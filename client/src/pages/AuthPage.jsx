@@ -1,6 +1,7 @@
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import Loading from "../components/common/Loading";
 
 const Input = ({label, value, placeholder, type = "text", onChange, required = true }) => (
   <div>
@@ -84,7 +85,7 @@ function AuthPage() {
               <button type="button" className="text-slate-700 hover:text-slate-950 hover:underline transition cursor-pointer">Forgot Password</button>
             </div>
 
-            <button type="submit" disabled={ loading } className="auth-btn-primary"> { loading ? <p>Loading</p> : isLogin ? "Sign In" : "Sign Up" } </button>
+            <button type="submit" disabled={ loading } className="auth-btn-primary"> { loading ? <Loading inline size="xs" /> : isLogin ? "Sign In" : "Sign Up" } </button>
             
           </form>
         </div>
